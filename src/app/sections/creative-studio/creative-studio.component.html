@@ -1,0 +1,73 @@
+<section id="creative" class="section-block">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow eyebrow-craft">
+        <app-tech-icon icon="illustrator" [size]="15" />
+        <app-tech-icon icon="photoshop" [size]="15" />
+        <app-tech-icon icon="premiere" [size]="15" />
+        <span>{{ i18n.t('03 · Creative & Brand Studio', '03 · الهوية البصرية والجرافيك والمونتاج') }}</span>
+      </div>
+      <h2 class="section-title font-display">
+        {{ i18n.t('Visual Identity, Vector Art & Video Editing', 'الشعارات، الفيكتور، الجرافيك والمونتاج الاحترافي') }}
+      </h2>
+      <p class="section-subtitle">
+        {{
+          i18n.t(
+            'Beyond code and UI screens, I craft complete brand identities, Illustrator vector marks, Photoshop visuals, stickers, and Premiere Pro video edits.',
+            'بجانب البرمجة وواجهات المستخدم، أصمّم الهويات البصرية والشعارات الفيكتور على Illustrator وأعمال Photoshop والاستيكرات ومشاريع المونتاج على Premiere Pro.'
+          )
+        }}
+      </p>
+    </div>
+
+    <div class="discipline-strip">
+      <span class="tool-pill craft-pill"><app-tech-icon icon="illustrator" [size]="17" /> Illustrator</span>
+      <span class="tool-pill craft-pill"><app-tech-icon icon="photoshop" [size]="17" /> Photoshop</span>
+      <span class="tool-pill craft-pill"><app-tech-icon icon="premiere" [size]="17" /> Premiere Pro</span>
+      <span class="tool-pill craft-pill"><app-tech-icon icon="brand" [size]="17" /> {{ i18n.t('Brand Logos', 'الشعارات') }}</span>
+    </div>
+  </div>
+
+  <div class="pillars-grid">
+    @for (pillar of pillars; track pillar.title.en) {
+      <article class="studio-card accent-craft pillar-card">
+        <div class="pillar-top">
+          <div class="pillar-icon-box">
+            <app-tech-icon [icon]="pillar.icon" [size]="26" />
+          </div>
+          <span class="pillar-tag">{{ i18n.pick(pillar.tag) }}</span>
+        </div>
+        <h3 class="pillar-title font-display">{{ i18n.pick(pillar.title) }}</h3>
+        <p class="pillar-desc">{{ i18n.pick(pillar.description) }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="studio-card accent-craft showcase-banner">
+    <div class="banner-copy">
+      <div class="banner-logos">
+        <app-tech-icon icon="illustrator" [size]="24" />
+        <app-tech-icon icon="photoshop" [size]="24" />
+        <app-tech-icon icon="premiere" [size]="24" />
+        <app-tech-icon icon="brand" [size]="24" />
+        <app-tech-icon icon="stickers" [size]="24" />
+      </div>
+      <h3 class="banner-title font-display">
+        {{ i18n.t('Explore My Full Graphic Design & Video Editing Gallery', 'شاهد معرض أعمالي الكامل في الفيكتور والجرافيك والمونتاج') }}
+      </h3>
+      <p class="banner-desc">
+        {{
+          i18n.t(
+            'Browse my vector logos, Illustrator & Photoshop projects, sticker artwork, and Premiere Pro video edits on MoraWork.',
+            'تصفّح مشاريعي الفعلية في الشعارات والفيكتور على Illustrator وتصاميم Photoshop وأعمال المونتاج على موقعي الإبداعي MoraWork.'
+          )
+        }}
+      </p>
+    </div>
+
+    <a [href]="profile.creativeSiteUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <span>{{ i18n.t('Visit MoraWork Gallery', 'زيارة معرض MoraWork') }}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>

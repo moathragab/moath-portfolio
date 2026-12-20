@@ -1,0 +1,58 @@
+<section id="journey" class="section-block">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow eyebrow-code">
+        <span>✦</span>
+        <span>{{ i18n.t('04 · Ascending Craft Path', '04 · المسار التصاعدي للخبرات') }}</span>
+      </div>
+      <h2 class="section-title font-display">
+        {{ i18n.t('Always Learning. Always Building.', 'مسار تصاعدي يربط كل مرحلة بما بعدها.') }}
+      </h2>
+      <p class="section-subtitle">
+        {{
+          i18n.t(
+            'Each stage naturally built upon the previous one — from vector logos and stickers to Photoshop & Premiere, then Figma UI systems, up to full-stack cloud platforms.',
+            'كل مرحلة مهّدت للمرحلة التي تليها بوضوح وتناسق: من الرسم الفيكتور والاستيكرات، إلى الفوتوشوب والمونتاج، ثم واجهات Figma، وصولاً للأنظمة البرمجية الشاملة.'
+          )
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div class="journey-grid">
+    @for (step of steps; track step.phase; let last = $last) {
+      <article
+        class="studio-card journey-card"
+        [class.accent-code]="step.accent === 'code'"
+        [class.accent-ui]="step.accent === 'ui'"
+        [class.accent-craft]="step.accent === 'craft'"
+      >
+        <div class="j-top">
+          <div class="j-step-meta">
+            <span class="j-phase font-mono" [attr.data-accent]="step.accent">
+              {{ i18n.t('STAGE', 'المرحلة') }} {{ step.phase }}
+            </span>
+            @if (!last) {
+              <span class="j-flow-arrow" aria-hidden="true">{{ i18n.isArabic() ? '←' : '→' }}</span>
+            }
+          </div>
+          <app-tech-icon [icon]="step.icon" [size]="22" />
+        </div>
+
+        <h3 class="j-title font-display">{{ i18n.pick(step.title) }}</h3>
+        <p class="j-desc">{{ i18n.pick(step.description) }}</p>
+
+        <div class="j-bridge" [attr.data-accent]="step.accent">
+          <span class="j-bridge-icon" aria-hidden="true">{{ last ? '★' : (i18n.isArabic() ? '↙' : '↘') }}</span>
+          <span>{{ i18n.pick(step.bridge) }}</span>
+        </div>
+
+        <div class="j-tags">
+          @for (tag of step.tools; track tag) {
+            <span class="j-tag">{{ tag }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

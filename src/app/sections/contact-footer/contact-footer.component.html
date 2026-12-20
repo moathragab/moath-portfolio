@@ -1,0 +1,77 @@
+<section id="contact" class="section-block">
+  <div class="studio-card accent-code contact-card">
+    <div class="contact-top">
+      <div>
+        <div class="section-eyebrow eyebrow-code">
+          <span>😊</span>
+          <span>{{ i18n.t('Let’s Build Something Remarkable', 'لنصنع معاً منتجاً رقمياً مميزاً') }}</span>
+        </div>
+        <h2 class="section-title font-display">
+          {{ i18n.t('Ready for Full-Stack, UI/UX & Brand Projects', 'جاهز للتوظيف ومشاريع الأنظمة والتصميم الكاملة') }}
+        </h2>
+        <p class="section-subtitle">
+          {{
+            i18n.t(
+              'Looking for a Design Engineer who can craft the identity, design the Figma UI, and ship the Angular, Flutter & .NET system? Let’s connect.',
+              'تبحث عن مهندس برمجيات ومصمم واجهات يبني الهوية ويصمم في Figma ويطوّر النظام كاملاً بـ Angular وFlutter و.NET؟ يسعدني التواصل معك.'
+            )
+          }}
+        </p>
+      </div>
+
+      <div class="contact-actions">
+        <a
+          [href]="whatsappHref()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp"
+          data-testid="whatsapp-cta"
+        >
+          <app-tech-icon icon="whatsapp" [size]="18" />
+          <span>{{ i18n.t('WhatsApp Chat', 'محادثة واتساب مباشرة') }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a [href]="'mailto:' + profile.email" class="btn-primary">
+          <span>{{ i18n.t('Send Email', 'راسلني عبر البريد') }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="btn-secondary" (click)="copyEmail()">
+          <span class="font-mono">{{ copied() ? i18n.t('Copied ✓', 'تم النسخ ✓') : profile.email }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="contact-links">
+      <a
+        [href]="whatsappHref()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tool-pill whatsapp-pill"
+      >
+        <app-tech-icon icon="whatsapp" [size]="16" />
+        <span dir="ltr" class="font-mono">{{ profile.whatsappNumber }}</span>
+      </a>
+      <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="tool-pill">
+        <app-tech-icon icon="github" [size]="16" />
+        <span>github.com/moathragab</span>
+      </a>
+      <a [href]="profile.clinicFlowWebUrl" target="_blank" rel="noopener noreferrer" class="tool-pill">
+        <app-tech-icon icon="angular" [size]="16" />
+        <span>ClinicFlow Web</span>
+      </a>
+      <a [href]="profile.clinicFlowMobileUrl" target="_blank" rel="noopener noreferrer" class="tool-pill">
+        <app-tech-icon icon="flutter" [size]="16" />
+        <span>ClinicFlow Mobile</span>
+      </a>
+      <a [href]="profile.creativeSiteUrl" target="_blank" rel="noopener noreferrer" class="tool-pill">
+        <app-tech-icon icon="illustrator" [size]="16" />
+        <span>MoraWork Graphics</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>© {{ year }} {{ i18n.pick(profile.name) }} · {{ i18n.t('Designed & Engineered in Angular 22', 'مصمّم ومبرمج بـ Angular 22') }}</span>
+    <span class="font-mono footer-mark">Moath Ragab · Full-Stack &amp; UI/UX</span>
+  </footer>
+</section>

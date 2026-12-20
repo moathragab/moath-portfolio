@@ -1,0 +1,63 @@
+<section id="pyramid" class="section-block">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow eyebrow-craft">
+        <span>▲</span>
+        <span>{{ i18n.t('The Craft Pyramid', 'الترتيب الهرمي للمهارات والأدوات') }}</span>
+      </div>
+      <h2 class="section-title font-display">
+        {{ i18n.t('Three Disciplines. One Unified Builder.', 'ثلاثة تخصصات متكاملة في هرم واحد.') }}
+      </h2>
+      <p class="section-subtitle">
+        {{
+          i18n.t(
+            'Every layer empowers the next: brand & motion craft sharpens my Figma UI/UX systems, which directly drive my production Full-Stack engineering.',
+            'كل طبقة تقوّي ما فوقها: الأساس الإبداعي في الجرافيك والمونتاج يصقل تصميم الواجهات في Figma، وهو ما ينعكس مباشرة في جودة الأنظمة البرمجية الشاملة.'
+          )
+        }}
+      </p>
+    </div>
+  </div>
+
+  <div class="pyramid-stack">
+    @for (tier of tiers; track tier.id) {
+      <article
+        class="studio-card pyramid-tier"
+        [class.tier-apex]="tier.id === 'engineering'"
+        [class.tier-mid]="tier.id === 'uiux'"
+        [class.tier-base]="tier.id === 'creative'"
+        [class.accent-code]="tier.accent === 'code'"
+        [class.accent-ui]="tier.accent === 'ui'"
+        [class.accent-craft]="tier.accent === 'craft'"
+        [class.active]="activeTier() === tier.id"
+        tabindex="0"
+        (click)="selectTier(tier.id)"
+        (keydown.enter)="selectTier(tier.id)"
+      >
+        <div class="tier-top">
+          <div>
+            <span class="tier-tag font-mono" [attr.data-accent]="tier.accent">
+              {{ i18n.pick(tier.levelTag) }}
+            </span>
+            <h3 class="tier-title font-display">{{ i18n.pick(tier.title) }}</h3>
+            <p class="tier-desc">{{ i18n.pick(tier.tagline) }}</p>
+          </div>
+          <a [href]="tier.targetSection" class="tier-jump" (click)="$event.stopPropagation()">
+            <span>{{ i18n.t('See Projects', 'عرض المشاريع') }}</span>
+            <span aria-hidden="true">{{ i18n.isArabic() ? '↙' : '↘' }}</span>
+          </a>
+        </div>
+
+        <div class="tier-tools">
+          @for (tool of tier.tools; track tool.name) {
+            <div class="tool-pill">
+              <app-tech-icon [icon]="tool.id" [size]="18" />
+              <span class="tool-name">{{ tool.name }}</span>
+              <span class="tool-role">· {{ i18n.pick(tool.role) }}</span>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

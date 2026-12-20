@@ -1,0 +1,99 @@
+<section id="overview" class="hero-section">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="section-eyebrow eyebrow-code">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>{{ i18n.pick(profile.headlineRole) }}</span>
+      </div>
+
+      <h1 class="hero-title font-display">
+        <span class="hero-name">{{ i18n.pick(profile.name) }}</span>
+        <span class="grad-signature hero-tagline">
+          {{ i18n.t('From Visual Identity to Full-Stack Systems.', 'من الهوية البصرية والشعار حتى الأنظمة السحابية الكاملة.') }}
+        </span>
+      </h1>
+
+      <p class="hero-desc">
+        {{
+          i18n.t(
+            'A rare blend of creative craft and software engineering — I design brand identities and Figma interfaces, then engineer and ship them end-to-end across Angular, .NET 10, Flutter, and the Cloud.',
+            'مزيج نادر بين الحس التصميمي والهندسة البرمجية الكاملة — أصمّم الهويات البصرية وواجهات Figma، ثم أبنيها وأنشرها كأنظمة حقيقية متكاملة عبر Angular و.NET 10 وFlutter والسحابة.'
+          )
+        }}
+      </p>
+
+      <div class="hero-actions">
+        <a href="#engineering" class="btn-primary">
+          <span>{{ i18n.t('Explore Featured Work', 'استعراض أعمالي') }}</span>
+          <span aria-hidden="true">{{ i18n.isArabic() ? '↙' : '↘' }}</span>
+        </a>
+        <a href="#pyramid" class="btn-secondary">
+          <span>{{ i18n.t('View Craft Pyramid', 'هرم المهارات والأدوات') }}</span>
+        </a>
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary icon-only-btn" aria-label="GitHub">
+          <app-tech-icon icon="github" [size]="18" />
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <span class="metric-val font-display" style="color: var(--accent-code)">3</span>
+          <span class="metric-lbl">{{ i18n.t('Integrated Disciplines', 'تخصصات متكاملة') }}</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val font-display" style="color: var(--accent-ui)">10+</span>
+          <span class="metric-lbl">{{ i18n.t('Production Tools & Stack', 'أداة وتقنية إنتاجية') }}</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val font-display" style="color: var(--accent-craft)">100%</span>
+          <span class="metric-lbl">{{ i18n.t('Design-to-Cloud Delivery', 'تنفيذ من التصميم للنشر') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait-stage">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="portrait-frame">
+          <img
+            [src]="profile.avatarUrl"
+            [alt]="i18n.pick(profile.name)"
+            class="portrait-img"
+            width="340"
+            height="340"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Floating Smiling Emoji Badge Beside Portrait -->
+        <div class="smile-badge" role="status">
+          <span class="smile-emoji" aria-hidden="true">😊</span>
+          <div class="smile-text">
+            <strong>{{ i18n.t('Hello! I’m Moath', 'أهلاً! أنا معاذ') }}</strong>
+            <span>{{ i18n.pick(profile.availabilityBadge) }}</span>
+          </div>
+        </div>
+
+        <!-- Subtle Specialty Chips Around Portrait -->
+        <a href="#engineering" class="float-chip chip-code">
+          <app-tech-icon icon="angular" [size]="16" />
+          <app-tech-icon icon="dotnet" [size]="16" />
+          <span>Full-Stack</span>
+        </a>
+
+        <a href="#uiux" class="float-chip chip-ui">
+          <app-tech-icon icon="figma" [size]="16" />
+          <span>UI/UX</span>
+        </a>
+
+        <a href="#creative" class="float-chip chip-craft">
+          <app-tech-icon icon="illustrator" [size]="16" />
+          <app-tech-icon icon="photoshop" [size]="16" />
+          <app-tech-icon icon="premiere" [size]="16" />
+          <span>Brand &amp; Motion</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

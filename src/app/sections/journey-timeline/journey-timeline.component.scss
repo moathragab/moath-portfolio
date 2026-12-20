@@ -1,0 +1,115 @@
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.journey-card {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.j-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.j-step-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.j-phase {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.24rem 0.62rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.j-phase[data-accent='code'] {
+  color: var(--accent-code);
+}
+.j-phase[data-accent='ui'] {
+  color: var(--accent-ui);
+}
+.j-phase[data-accent='craft'] {
+  color: var(--accent-craft);
+}
+
+.j-flow-arrow {
+  color: var(--text-subtle);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.j-title {
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.j-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.j-bridge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.68rem;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(248, 244, 236, 0.14);
+  color: var(--text-main);
+}
+
+.j-bridge[data-accent='craft'] .j-bridge-icon {
+  color: var(--accent-craft);
+}
+.j-bridge[data-accent='ui'] .j-bridge-icon {
+  color: var(--accent-ui);
+}
+.j-bridge[data-accent='code'] .j-bridge-icon {
+  color: var(--accent-code);
+}
+
+.j-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.25rem;
+}
+
+.j-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 0.2rem 0.52rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1040px) {
+  .journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+}

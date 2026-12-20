@@ -1,0 +1,107 @@
+<section id="uiux" class="section-block">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow eyebrow-ui">
+        <app-tech-icon icon="figma" [size]="15" />
+        <span>{{ i18n.t('02 · UI/UX & Product Design', '02 · تصميم الواجهات وتجربة المستخدم') }}</span>
+      </div>
+      <h2 class="section-title font-display">
+        {{ i18n.t('Interfaces Architected in Figma', 'واجهات وتجارب مستخدم مصمّمة بدقة في Figma') }}
+      </h2>
+      <p class="section-subtitle">
+        {{
+          i18n.t(
+            'Every screen is designed with real engineering constraints in mind — structured Auto Layout, reusable components, and effortless handoff to production code.',
+            'كل شاشة مصممة بعقلية هندسية حقيقية — مكونات Auto Layout منظمة، توازن بصري، وجاهزية كاملة للتحويل إلى كود إنتاجي.'
+          )
+        }}
+      </p>
+    </div>
+
+    <div class="discipline-strip">
+      <span class="tool-pill figma-pill">
+        <app-tech-icon icon="figma" [size]="18" />
+        <span>{{ i18n.t('Figma · Primary UI/UX Tool', 'Figma · الأداة الأساسية للواجهات') }}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="uiux-grid">
+    @for (project of projects; track project.id) {
+      <article class="studio-card accent-ui uiux-card">
+        <div class="mockup-stage" [class.stage-mobile]="project.mockupType === 'mobile'" [class.stage-web]="project.mockupType === 'storefront'">
+          <span class="figma-corner-badge">
+            <app-tech-icon icon="figma" [size]="15" />
+            <span>Figma</span>
+          </span>
+
+          @if (project.mockupType === 'mobile') {
+            <div class="device-phones" aria-hidden="true">
+              <div class="mini-phone phone-back">
+                <div class="p-bar"></div>
+                <div class="p-hero-block"></div>
+                <div class="p-row"><span></span><span></span></div>
+                <div class="p-card"></div>
+              </div>
+              <div class="mini-phone phone-front">
+                <div class="p-notch"></div>
+                <div class="p-label font-mono">K8 APP</div>
+                <div class="p-hero-coral"></div>
+                <div class="p-chips"><span></span><span></span><span></span></div>
+                <div class="p-list-item"></div>
+                <div class="p-list-item short"></div>
+                <div class="p-dock"></div>
+              </div>
+            </div>
+          } @else {
+            <div class="mini-browser" aria-hidden="true">
+              <div class="b-topbar">
+                <div class="b-dots"><i></i><i></i><i></i></div>
+                <div class="b-url font-mono">storefront · angular + .net</div>
+              </div>
+              <div class="b-body">
+                <div class="b-hero"></div>
+                <div class="b-grid">
+                  <div class="b-card"></div>
+                  <div class="b-card"></div>
+                  <div class="b-card"></div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="uiux-body">
+          <span class="uiux-badge">{{ i18n.pick(project.badge) }}</span>
+          <h3 class="uiux-title font-display">{{ i18n.pick(project.title) }}</h3>
+          <p class="uiux-desc">{{ i18n.pick(project.description) }}</p>
+
+          <ul class="uiux-points">
+            @for (pt of project.highlights; track pt.en) {
+              <li>
+                <span class="ui-dot" aria-hidden="true">◆</span>
+                <span>{{ i18n.pick(pt) }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="uiux-footer">
+            <div class="uiux-tools">
+              @for (tool of project.tools; track tool) {
+                <span class="tool-pill">
+                  <app-tech-icon [icon]="tool" [size]="15" />
+                  <span>{{ toolLabels[tool] || tool }}</span>
+                </span>
+              }
+            </div>
+            <a [href]="project.figmaUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary figma-cta">
+              <app-tech-icon icon="figma" [size]="16" />
+              <span>{{ i18n.t('Open in Figma', 'فتح في Figma') }}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

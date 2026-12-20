@@ -1,0 +1,154 @@
+<section id="engineering" class="section-block">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow eyebrow-code">
+        <app-tech-icon icon="angular" [size]="15" />
+        <app-tech-icon icon="dotnet" [size]="15" />
+        <app-tech-icon icon="flutter" [size]="15" />
+        <span>{{ i18n.t('01 · Full-Stack Engineering', '01 · البرمجة الشاملة وبناء الأنظمة') }}</span>
+      </div>
+      <h2 class="section-title font-display">
+        {{ i18n.t('Production Systems Built End-to-End', 'أنظمة حقيقية مبنية ومنشورة بالكامل') }}
+      </h2>
+      <p class="section-subtitle">
+        {{
+          i18n.t(
+            'Architected from database concurrency & real-time WebSockets to responsive Angular web portals and Flutter mobile apps.',
+            'مصممة ومبرمجة بالكامل من حماية التزامن في قواعد البيانات والبث اللحظي حتى بوابات Angular وتطبيقات Flutter.'
+          )
+        }}
+      </p>
+    </div>
+    <div class="discipline-strip">
+      <span class="tool-pill"><app-tech-icon icon="angular" [size]="16" /> Angular</span>
+      <span class="tool-pill"><app-tech-icon icon="dotnet" [size]="16" /> .NET 10</span>
+      <span class="tool-pill"><app-tech-icon icon="flutter" [size]="16" /> Flutter</span>
+      <span class="tool-pill"><app-tech-icon icon="signalr" [size]="16" /> SignalR</span>
+    </div>
+  </div>
+
+  <article class="studio-card accent-code flagship-card">
+    <div class="flagship-grid">
+      <div class="flagship-info">
+        <div class="flagship-badges">
+          <span class="flagship-pill">{{ i18n.t('Flagship Full-Stack Platform', 'المشروع الرئيسي المتكامل') }}</span>
+          <span class="live-status font-mono">● LIVE</span>
+        </div>
+
+        <h3 class="flagship-title font-display">
+          ClinicFlow — {{ i18n.t('Smart Medical Clinic & Digital Vault', 'منصة العيادة الذكية والخزنة الطبية') }}
+        </h3>
+
+        <p class="flagship-desc">
+          {{
+            i18n.t(
+              'A bilingual (EN/AR) multi-platform healthcare system combining a .NET 10 Modular Monolith API, Angular 22 portal (Patient, Doctor & Admin), and Flutter Mobile/Web patient app with instant SignalR real-time synchronization.',
+              'منصة طبية ثنائية اللغة (عربي/إنجليزي) تجمع خادم .NET 10 بنمط Modular Monolith، وبوابة ويب Angular 22 (مريض، طبيب، إدارة)، وتطبيق جوال Flutter مع تحديث لحظي فوري عبر SignalR.'
+            )
+          }}
+        </p>
+
+        <ul class="highlight-list">
+          @for (item of highlights; track item.en) {
+            <li>
+              <span class="check-mark" aria-hidden="true">✓</span>
+              <span>{{ i18n.pick(item) }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="stack-row">
+          @for (tech of stack; track tech) {
+            <span class="tool-pill">
+              <app-tech-icon [icon]="tech" [size]="16" />
+              <span>{{ stackLabels[tech] }}</span>
+            </span>
+          }
+        </div>
+
+        <div class="flagship-actions">
+          <a [href]="profile.clinicFlowWebUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <app-tech-icon icon="angular" [size]="17" />
+            <span>{{ i18n.t('Live Web Portal', 'تجربة موقع الويب') }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a [href]="profile.clinicFlowMobileUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <app-tech-icon icon="flutter" [size]="17" />
+            <span>{{ i18n.t('Live Mobile Web App', 'تجربة تطبيق الجوال') }}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a [href]="profile.clinicFlowGithubUrl" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <app-tech-icon icon="github" [size]="17" />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Drawn Architectural Visual Blueprint -->
+      <div class="arch-visual" aria-label="ClinicFlow System Architecture">
+        <div class="arch-header">
+          <span class="font-mono arch-label">SYSTEM ARCHITECTURE · LIVE</span>
+          <span class="arch-ecg-pill">SignalR 101 WS</span>
+        </div>
+
+        <div class="arch-clients">
+          <div class="arch-node node-web">
+            <app-tech-icon icon="angular" [size]="22" />
+            <div>
+              <strong>Angular 22 Web</strong>
+              <span>Patient · Doctor · Admin</span>
+            </div>
+          </div>
+          <div class="arch-node node-mob">
+            <app-tech-icon icon="flutter" [size]="22" />
+            <div>
+              <strong>Flutter Mobile/Web</strong>
+              <span>QR Pass · Vault · Booking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector">
+          <span class="conn-line"></span>
+          <span class="conn-tag font-mono">HttpOnly Cookies · Bearer JWT · SignalR</span>
+          <span class="conn-line"></span>
+        </div>
+
+        <div class="arch-server">
+          <div class="server-head">
+            <app-tech-icon icon="dotnet" [size]="24" />
+            <div>
+              <strong>.NET 10 Modular Monolith</strong>
+              <span>SlotEngine · ClinicHub · Outbox + Hangfire</span>
+            </div>
+          </div>
+          <svg class="mini-ecg" viewBox="0 0 280 42" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cfEcg" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2DD4BF"/>
+                <stop offset="55%" stop-color="#EAB354"/>
+                <stop offset="100%" stop-color="#F07B5A"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 22 H56 L66 10 L76 34 L86 6 L96 22 H160 L170 10 L180 34 L190 6 L200 22 H280" stroke="url(#cfEcg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="arch-infra">
+          <div class="infra-chip">
+            <app-tech-icon icon="postgresql" [size]="18" />
+            <span>Supabase PG</span>
+          </div>
+          <div class="infra-chip">
+            <app-tech-icon icon="redis" [size]="18" />
+            <span>Upstash Redis</span>
+          </div>
+          <div class="infra-chip">
+            <app-tech-icon icon="cloudinary" [size]="18" />
+            <span>Cloudinary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

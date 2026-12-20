@@ -1,0 +1,239 @@
+.hero-section {
+  padding: 2.5rem 0 2rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-code);
+  box-shadow: 0 0 12px var(--accent-code);
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 1.1rem;
+}
+
+.hero-name {
+  color: var(--text-main);
+}
+
+.hero-tagline {
+  font-size: clamp(1.45rem, 2.8vw, 2.25rem);
+  line-height: 1.24;
+}
+
+.hero-desc {
+  margin: 0 0 1.65rem;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  max-width: 600px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.9rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  max-width: 540px;
+}
+
+.metric-box {
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.metric-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.metric-lbl {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Portrait Stage */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portrait-stage {
+  position: relative;
+  width: min(350px, 86vw);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 42px;
+  border: 1.5px dashed rgba(234, 179, 84, 0.28);
+  animation: slowSpin 42s linear infinite;
+  pointer-events: none;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border-radius: 36px;
+  background: var(--grad-signature);
+  box-shadow:
+    0 32px 70px -24px rgba(0, 0, 0, 0.9),
+    0 0 42px -12px rgba(45, 212, 191, 0.32);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 31px;
+  display: block;
+  background: var(--bg-surface);
+}
+
+/* Smiling Emoji Badge */
+.smile-badge {
+  position: absolute;
+  bottom: -14px;
+  inset-inline-start: -18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 1rem;
+  border-radius: 18px;
+  background: rgba(11, 16, 19, 0.92);
+  border: 1px solid rgba(234, 179, 84, 0.45);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(234, 179, 84, 0.45);
+  animation: gentleFloat 4.2s ease-in-out infinite;
+  z-index: 3;
+}
+
+.smile-emoji {
+  font-size: 1.65rem;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.smile-badge:hover .smile-emoji {
+  transform: scale(1.22) rotate(-8deg);
+}
+
+.smile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.smile-text strong {
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.smile-text span {
+  font-size: 0.72rem;
+  color: var(--accent-code);
+  font-weight: 600;
+}
+
+/* Floating Specialty Chips */
+.float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(11, 16, 19, 0.9);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.85);
+  z-index: 2;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.float-chip:hover {
+  transform: translateY(-2px);
+}
+
+.chip-code {
+  top: 10px;
+  inset-inline-end: -22px;
+  border-color: rgba(45, 212, 191, 0.42);
+}
+
+.chip-ui {
+  top: 46%;
+  inset-inline-start: -28px;
+  border-color: rgba(240, 123, 90, 0.45);
+}
+
+.chip-craft {
+  bottom: 24px;
+  inset-inline-end: -24px;
+  border-color: rgba(234, 179, 84, 0.45);
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-visual {
+    order: -1;
+  }
+  .float-chip {
+    display: none;
+  }
+  .smile-badge {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    bottom: -20px;
+    animation: none;
+  }
+  :host-context(html[dir='rtl']) .smile-badge {
+    transform: translateX(50%);
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+}

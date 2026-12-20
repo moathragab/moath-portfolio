@@ -1,59 +1,70 @@
-# MoathPortfolio
+# Moath Ragab — Full-Stack & UI/UX Design Engineer Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Personal portfolio built with **Angular 22** using the **Obsidian Atelier** design system — uniting Full-Stack Software Engineering, Figma UI/UX Architecture, and Visual Identity / Motion Craft in a fast, bilingual (`EN LTR` / `AR RTL`) web application.
 
-## Development server
+---
 
-To start a local development server, run:
+## Core Highlights
 
-```bash
-ng serve
+- **Bilingual (`EN` / `العربية`) with Automatic `LTR` / `RTL` Switching:** Powered by Angular signals (`I18nService`) with `localStorage` persistence and Arabic/Latin font pairing (`Cairo`, `IBM Plex Sans Arabic`, `Outfit`, `Syne`, `Plus Jakarta Sans`, `JetBrains Mono`).
+- **3-Tier Interactive Craft Pyramid:** Connects Creative Foundation (`Adobe Illustrator`, `Adobe Photoshop`, `Premiere Pro`, `Brand Identity`, `Stickers`) -> UI/UX Architecture (`Figma`, `Design Systems`, `Design-to-Code`) -> Full-Stack Engineering (`Angular 22`, `.NET 10`, `Flutter`, `TypeScript`, `PostgreSQL`, `Redis`, `SignalR`, `Docker`).
+- **Custom Inline Brand SVG System:** Dedicated crisp SVG icons (`TechIconComponent`) for every engineering, UI/UX, creative, and communication tool.
+- **Featured Engineering Flagship (`ClinicFlow`):** Interactive system architecture diagram and direct live links:
+  - [ClinicFlow Web Portal (Angular + .NET 10 on Railway)](https://clinicflow-production-45becd96.up.railway.app/)
+  - [ClinicFlow Mobile Web App (Flutter on Cloudflare Workers)](https://clinicflow-mobile.moathragab1234.workers.dev/)
+  - [ClinicFlow Source Repository](https://github.com/moathragab/ClinicFlow)
+- **UI/UX Design Showcase (Figma):**
+  - [K8 — Mobile App Design](https://www.figma.com/design/PYsaZ61Sl3e9ex9TkQ1zOJ/K8---Design--mobile-app-?node-id=0-1&t=KVCTwfLVMrj8BTe5-1)
+  - [Full-Stack Storefront (Angular + .NET)](https://www.figma.com/design/knj6HGwBHEb3CX3sKQRiJS/Full-Stack-Storefront--Angular---.NET-?node-id=5-2&t=yCFkTZv5aHI9vrpd-1)
+- **Creative & Motion Gallery:** [MoraWork Graphic Design & Video Editing](https://morawork.mystrikingly.com/)
+- **Direct Instant Contact:** One-click email copy, `mailto:` action, and pre-filled WhatsApp chat (`+201117062034`).
+
+---
+
+## Project Structure
+
+```text
+src/
+├── index.html                          # SEO, Open Graph & Google Fonts
+├── styles.scss                         # Obsidian Atelier theme tokens & global layout
+└── app/
+    ├── core/
+    │   ├── i18n.service.ts             # EN/AR signal store + dir="ltr"|"rtl" sync
+    │   └── portfolio.data.ts           # Typed bilingual portfolio & links data
+    ├── shared/
+    │   └── tech-icon.component.ts      # Inline SVG brand & tool icons
+    └── sections/
+        ├── hero/                       # Identity, portrait, smile badge & metrics
+        ├── pyramid-stack/              # Interactive 3-tier Craft Pyramid
+        ├── engineering-work/           # ClinicFlow case study & live architecture
+        ├── uiux-work/                  # Figma UI/UX showcase cards
+        ├── creative-studio/            # Illustrator, Photoshop, Premiere & MoraWork
+        ├── journey-timeline/           # 4-stage ascending craft path
+        └── contact-footer/             # WhatsApp, Email, Quick Links & Footer
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Local Development & Verification
 
 ```bash
-ng generate component component-name
+# Install dependencies
+npm install
+
+# Run local dev server (http://localhost:4200/)
+npm start
+
+# Run Vitest unit tests
+npm test -- --watch=false
+
+# Build production bundle (outputs to dist/moath-portfolio/browser)
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Contact
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Portfolio / Engineering Inquiries:** `moathragab1234@gmail.com`
+- **WhatsApp:** [+201117062034](https://wa.me/201117062034)
+- **GitHub:** [github.com/moathragab](https://github.com/moathragab)

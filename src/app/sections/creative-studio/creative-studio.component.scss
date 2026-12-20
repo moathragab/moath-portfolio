@@ -1,0 +1,101 @@
+.craft-pill {
+  border-color: rgba(234, 179, 84, 0.36);
+  background: rgba(234, 179, 84, 0.08);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.4rem;
+}
+
+.pillar-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pillar-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(234, 179, 84, 0.1);
+  border: 1px solid rgba(234, 179, 84, 0.28);
+}
+
+.pillar-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-craft);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(234, 179, 84, 0.1);
+}
+
+.pillar-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pillar-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.showcase-banner {
+  padding: 1.65rem 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem;
+  border-color: rgba(234, 179, 84, 0.34);
+  background: linear-gradient(125deg, rgba(234, 179, 84, 0.1), rgba(240, 123, 90, 0.06) 45%, rgba(11, 15, 18, 0.96));
+}
+
+.banner-copy {
+  max-width: 680px;
+}
+
+.banner-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.banner-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.banner-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1040px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

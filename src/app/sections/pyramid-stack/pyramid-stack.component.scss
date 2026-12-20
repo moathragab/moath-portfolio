@@ -1,0 +1,122 @@
+.pyramid-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.pyramid-tier {
+  padding: 1.55rem 1.7rem;
+  cursor: pointer;
+}
+
+.tier-apex {
+  width: 82%;
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+.tier-mid {
+  width: 91%;
+  border-color: rgba(240, 123, 90, 0.25);
+}
+
+.tier-base {
+  width: 100%;
+  border-color: rgba(234, 179, 84, 0.25);
+}
+
+.pyramid-tier.active.accent-code {
+  border-color: rgba(45, 212, 191, 0.52);
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(11, 15, 18, 0.95) 60%);
+}
+
+.pyramid-tier.active.accent-ui {
+  border-color: rgba(240, 123, 90, 0.52);
+  background: linear-gradient(135deg, rgba(240, 123, 90, 0.09), rgba(11, 15, 18, 0.95) 60%);
+}
+
+.pyramid-tier.active.accent-craft {
+  border-color: rgba(234, 179, 84, 0.52);
+  background: linear-gradient(135deg, rgba(234, 179, 84, 0.09), rgba(11, 15, 18, 0.95) 60%);
+}
+
+.tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.tier-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.tier-tag[data-accent='code'] {
+  color: var(--accent-code);
+}
+.tier-tag[data-accent='ui'] {
+  color: var(--accent-ui);
+}
+.tier-tag[data-accent='craft'] {
+  color: var(--accent-craft);
+}
+
+.tier-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.tier-desc {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 680px;
+}
+
+.tier-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.tier-jump:hover {
+  border-color: rgba(248, 244, 236, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tier-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.tool-role {
+  color: var(--text-subtle);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .tier-apex,
+  .tier-mid,
+  .tier-base {
+    width: 100%;
+  }
+  .tier-top {
+    flex-direction: column;
+  }
+}

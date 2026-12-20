@@ -1,1 +1,377 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Moath Ragab — "Obsidian Atelier" Design System
+   Color DNA derived directly from Moath's illustrated portrait:
+   Teal (#2DD4BF) · Terracotta Coral (#F07B5A) · Burnished Gold (#EAB354)
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #07090b;
+  --bg-surface: #0d1215;
+  --bg-surface-2: #12191e;
+  --bg-glass: rgba(13, 18, 21, 0.78);
+
+  --accent-code: #2dd4bf;
+  --accent-code-deep: #2b8e89;
+  --accent-ui: #f07b5a;
+  --accent-craft: #eab354;
+  --accent-sky: #7dd3fc;
+
+  --text-main: #f8f4ec;
+  --text-muted: #a3b1ae;
+  --text-subtle: #6d7c79;
+
+  --border-subtle: rgba(248, 244, 236, 0.08);
+  --border-strong: rgba(45, 212, 191, 0.28);
+
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --grad-signature: linear-gradient(120deg, #2dd4bf 0%, #eab354 52%, #f07b5a 100%);
+  --grad-code: linear-gradient(120deg, #2dd4bf 0%, #34d399 100%);
+  --grad-ui: linear-gradient(120deg, #f07b5a 0%, #eab354 100%);
+  --grad-craft: linear-gradient(120deg, #eab354 0%, #f07b5a 100%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+html[dir='rtl'],
+html[dir='rtl'] body {
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Outfit', 'Syne', 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] .font-display {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  letter-spacing: 0;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-code);
+  outline-offset: 3px;
+}
+
+/* Custom crisp scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #060809;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.55), rgba(234, 179, 84, 0.5), rgba(240, 123, 90, 0.55));
+  border: 2px solid #060809;
+}
+
+/* Subtle Architectural Backdrop */
+.atelier-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(640px 420px at 12% 8%, rgba(45, 212, 191, 0.11), transparent 70%),
+    radial-gradient(580px 420px at 88% 18%, rgba(240, 123, 90, 0.10), transparent 70%),
+    radial-gradient(620px 460px at 52% 88%, rgba(234, 179, 84, 0.08), transparent 72%);
+}
+
+.atelier-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(248, 244, 236, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Layout Containers */
+.atelier-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 4rem;
+}
+
+.section-block {
+  padding: 4.25rem 0 1.25rem;
+  scroll-margin-top: 88px;
+}
+
+/* Section Headers */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 0.9rem;
+}
+
+html[dir='rtl'] .section-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.eyebrow-code {
+  color: var(--accent-code);
+  border-color: rgba(45, 212, 191, 0.32);
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.eyebrow-ui {
+  color: var(--accent-ui);
+  border-color: rgba(240, 123, 90, 0.34);
+  background: rgba(240, 123, 90, 0.09);
+}
+
+.eyebrow-craft {
+  color: var(--accent-craft);
+  border-color: rgba(234, 179, 84, 0.34);
+  background: rgba(234, 179, 84, 0.09);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--text-main);
+}
+
+.section-subtitle {
+  margin: 0.55rem 0 0;
+  max-width: 660px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* Signature Gradient Text */
+.grad-signature {
+  background: var(--grad-signature);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Studio Glass Cards */
+.studio-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(18, 25, 30, 0.86), rgba(11, 15, 18, 0.92));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.studio-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(248, 244, 236, 0.16);
+}
+
+.studio-card.accent-code:hover {
+  border-color: rgba(45, 212, 191, 0.44);
+  box-shadow: 0 28px 64px -26px rgba(45, 212, 191, 0.22), inset 0 1px 0 rgba(45, 212, 191, 0.15);
+}
+
+.studio-card.accent-ui:hover {
+  border-color: rgba(240, 123, 90, 0.45);
+  box-shadow: 0 28px 64px -26px rgba(240, 123, 90, 0.22), inset 0 1px 0 rgba(240, 123, 90, 0.15);
+}
+
+.studio-card.accent-craft:hover {
+  border-color: rgba(234, 179, 84, 0.45);
+  box-shadow: 0 28px 64px -26px rgba(234, 179, 84, 0.22), inset 0 1px 0 rgba(234, 179, 84, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 14px;
+  border: none;
+  background: var(--grad-signature);
+  color: #07090b;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 14px 32px -12px rgba(45, 212, 191, 0.45);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 18px 36px -10px rgba(234, 179, 84, 0.45);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.74rem 1.3rem;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 244, 236, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.09);
+}
+
+/* Tool / Tech Pill */
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(248, 244, 236, 0.09);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.tool-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.discipline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Shared Keyframes */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .atelier-shell {
+    padding: 0.9rem 0.9rem 3rem;
+  }
+  .section-block {
+    padding: 3rem 0 0.75rem;
+  }
+}
